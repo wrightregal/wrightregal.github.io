@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Wright Regal Pic & Mix</title>
+<meta name="description" content="A Wright Regal Pic & Mix with Andrew Wright: two hours of feel-good music and good news on Regal Radio, West Lothian. Tuesdays 8pm, replay Fridays 10am.">
+<style>
+:root{
+  --peach:#ffd7c2; --pale:#fff1e9; --rust:#bc4a12; --rust-dark:#8a3409;
+  --orange:#f47622; --ink:#212529; --charcoal:#2b2c30; --white:#fff;
+  --radius:18px; --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--white);font-size:1.0625rem;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--rust-dark)}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+section{padding:56px 0;scroll-margin-top:72px}
+.lead{font-size:1.15rem;max-width:46em}
+
+/* buttons */
+.btn{display:inline-block;padding:.7em 1.25em;border-radius:999px;font-weight:700;text-decoration:none;
+  background:var(--rust);color:var(--white);border:2px solid var(--rust);line-height:1.2;
+  transition:transform .12s ease, background .12s ease}
+.btn:hover,.btn:focus-visible{background:var(--rust-dark);border-color:var(--rust-dark);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--rust-dark)}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:var(--rust);color:var(--white)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#111113}
+.btn.orange:hover,.btn.orange:focus-visible{background:#ff8b3d;border-color:#ff8b3d}
+.btn.small{padding:.5em 1em;font-size:.95rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--white);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:36px;height:36px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{padding:.45em .8em;border-radius:999px;text-decoration:none;font-weight:700;color:var(--ink);font-size:.98rem}
+.nav a:hover,.nav a:focus-visible{background:var(--pale);color:var(--rust-dark)}
+.nav a.btn{color:var(--white);padding:.5em 1em}
+.nav a.btn:hover{background:var(--rust-dark);color:var(--white)}
+@media (max-width:700px){
+  .nav a.hide-s{display:none}
+  .brand span{font-size:.98rem}
+}
+
+/* hero */
+.hero{background:var(--peach);padding:48px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+.strap{font-size:clamp(1.2rem,3.6vw,1.5rem);font-weight:700;margin-bottom:.4em}
+.times{display:inline-grid;gap:2px;background:var(--white);border-radius:14px;padding:12px 18px;margin:10px 0 22px;font-weight:700}
+.times span{font-weight:400}
+.art{position:relative;max-width:420px;margin:0 auto;width:100%}
+.art img{border-radius:24px;transform:rotate(3deg);box-shadow:0 18px 40px rgba(138,52,9,.28)}
+.sticker{position:absolute;display:grid;place-items:center;text-align:center;border-radius:50%;
+  background:var(--orange);color:#111113;font-weight:800;line-height:1.1;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.sticker.one{width:104px;height:104px;left:-14px;bottom:-22px;transform:rotate(-12deg);font-size:.95rem}
+.sticker.two{width:84px;height:84px;right:-10px;top:-20px;transform:rotate(10deg);font-size:.82rem;background:var(--rust);color:var(--white)}
+@media (min-width:860px){
+  .hero{padding:72px 0 84px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:56px}
+}
+
+/* cards */
+.grid{display:grid;gap:20px}
+@media (min-width:720px){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--pale);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+.card p:last-child{margin-bottom:0}
+.band-pale{background:var(--pale)} .band-pale .card{background:var(--white)}
+.band-peach{background:var(--peach)}
+
+/* coming up */
+.date{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.date b{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:var(--orange);color:#111113;
+  font-size:1.35rem;line-height:1;font-weight:800;flex:none}
+.date b small{display:block;font-size:.68rem;letter-spacing:.06em;margin-top:2px}
+.date span{font-weight:700;color:var(--rust-dark)}
+.date span em{display:block;font-style:normal;font-weight:400;color:var(--ink)}
+
+/* socials */
+.head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.head-row h2{margin:0}
+.post{padding:0;overflow:hidden}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.post .body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.post .body p{flex:1}
+.credit{font-size:.82rem;color:#555;margin-top:18px}
+/* on phones the three posts become a swipeable row */
+.swipe-hint{display:none}
+@media (max-width:719px){
+  .swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 20px 12px;
+    margin:0 -20px;scroll-padding:0 20px;-webkit-overflow-scrolling:touch}
+  .swipe .post{flex:0 0 80%;scroll-snap-align:start;min-width:0}
+  .swipe-hint{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--rust-dark);font-size:.95rem;margin:4px 0 0}
+  .swipe-hint .ic{margin:0}
+}
+/* listen again */
+.dark{background:var(--charcoal);color:var(--white)}
+.dark h2{color:var(--white)} .dark .lead{color:#e9e9ec}
+.player{background:#3a3b40;border-radius:var(--radius);padding:22px;display:grid;gap:18px;align-items:center;grid-template-columns:96px 1fr}
+.player img{border-radius:14px}
+.player h3{margin:0 0 .15em;font-size:1.25rem}
+.player p{margin:0 0 .8em;color:#e9e9ec}
+.earlier{background:#3a3b40;border-radius:var(--radius);padding:22px}
+.earlier h3{margin-bottom:.8em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0 0 14px;padding:0}
+.chips a{display:inline-block;padding:.45em .95em;border-radius:999px;border:2px solid #77787f;color:var(--white);text-decoration:none;font-weight:700;font-size:.95rem}
+.chips a:hover,.chips a:focus-visible{border-color:var(--orange);color:var(--orange)}
+.dark a.more{color:#ffb98a;font-weight:700}
+@media (min-width:860px){.listen-grid{grid-template-columns:1.25fr 1fr}}
+@media (max-width:420px){.player{grid-template-columns:72px 1fr}}
+
+.mix{display:block;width:100%;height:120px;border:0;border-radius:12px;margin:0 0 20px;background:#3a3b40}
+/* features */
+.feature h3{color:var(--rust)}
+.feature .num{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--orange);margin-bottom:6px}
+
+/* presenter */
+.presenter{background:var(--pale);border-radius:24px;padding:24px;display:grid;gap:24px;align-items:center}
+.presenter img{border-radius:20px;width:100%;max-width:260px;margin:0 auto}
+.presenter blockquote{margin:0;font-style:italic;color:var(--rust);font-size:1.12rem;border-left:4px solid var(--orange);padding-left:14px}
+@media (min-width:720px){.presenter{grid-template-columns:260px 1fr;padding:32px;gap:36px}}
+
+/* call to action */
+.cta{background:var(--rust);color:var(--white);text-align:center}
+.cta h2{color:var(--white)} .cta p{max-width:34em;margin:0 auto 1.3em}
+.cta .btn-row{justify-content:center}
+.cta .btn{background:var(--white);color:var(--rust-dark);border-color:var(--white)}
+.cta .btn:hover{background:var(--pale)}
+.cta .btn.ghost{background:transparent;color:var(--white)}
+.cta .btn.ghost:hover{background:var(--white);color:var(--rust-dark)}
+.cta small{display:block;margin-top:18px;font-weight:700;opacity:.9}
+
+/* footer */
+footer{background:var(--peach);padding:36px 0 44px;font-size:.98rem}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 18px;padding:0;list-style:none}
+footer .small{font-size:.86rem;margin:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ---- flair: coloured accents, halftone dots, stripes ---- */
+.card{position:relative;border-top:6px solid var(--acc,var(--orange));box-shadow:0 2px 0 rgba(138,52,9,.06);
+  transition:transform .15s ease, box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(138,52,9,.14)}
+.grid>.card:nth-child(6n+1){--acc:#f47622}
+.grid>.card:nth-child(6n+2){--acc:#3fd0c9}
+.grid>.card:nth-child(6n+3){--acc:#ff5fb0}
+.grid>.card:nth-child(6n+4){--acc:#ffc94d}
+.grid>.card:nth-child(6n+5){--acc:#7fe3b5}
+.grid>.card:nth-child(6n+6){--acc:#b9a3ff}
+.date b{background:var(--acc,var(--orange))}
+.feature .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:var(--acc);color:#111113;font-size:.85rem;letter-spacing:0;margin-bottom:12px}
+.feature h3{color:var(--ink)}
+.post{border-top:0}
+.post::before{content:"";display:block;height:6px;background:var(--acc)}
+h2{position:relative;display:inline-block;padding-bottom:.28em;margin-bottom:.7em}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:6px;border-radius:3px;background:var(--orange)}
+.cta h2::after{left:50%;transform:translateX(-50%);background:var(--white)}
+.presenter h2::after{background:#3fd0c9}
+.head-row h2{margin-bottom:0}
+.hero{position:relative}
+.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;
+  background-image:radial-gradient(var(--orange) 2.2px,transparent 2.6px);background-size:16px 16px;opacity:.45}
+.hero::before{width:220px;height:220px;right:-40px;top:-40px;border-radius:50%}
+.hero::after{width:180px;height:120px;left:-30px;bottom:-30px}
+.hero .wrap{position:relative;z-index:1}
+.stripe{height:10px;background:repeating-linear-gradient(135deg,#f47622 0 18px,#ffc94d 18px 36px,#3fd0c9 36px 54px,#ff5fb0 54px 72px)}
+.times{border-left:6px solid var(--orange)}
+.presenter{border:3px solid var(--peach);position:relative}
+.presenter img{box-shadow:10px 10px 0 #3fd0c9}
+.chips li:nth-child(4n+1) a{border-color:#f47622}.chips li:nth-child(4n+2) a{border-color:#3fd0c9}
+.chips li:nth-child(4n+3) a{border-color:#ff5fb0}.chips li:nth-child(4n+4) a{border-color:#ffc94d}
+.player{border-left:6px solid var(--orange)}
+.sticker.two{background:#3fd0c9;color:#111113}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+.ic{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.4em;flex:none}
+h2 .ic{color:var(--orange);width:1em;height:1em}
+.cta h2 .ic{color:var(--white)}
+.feature .num{width:46px;height:46px}
+.feature .num .ic{width:24px;height:24px;margin:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol><symbol id="i-head" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="5" height="7" rx="2"/><rect x="16.5" y="13" width="5" height="7" rx="2"/></symbol><symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M7 8l9-5"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12.5h4M14 15.5h4"/></symbol><symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 0 0 8 0"/><path d="M9 9.5v.5M15 9.5v.5"/></symbol><symbol id="i-q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></symbol><symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></symbol><symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/><circle cx="16.5" cy="5.5" r="1.2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol><symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-8h3l.5-3.5H14V7.6c0-1 .4-1.6 1.7-1.6h1.8V3.2A20 20 0 0 0 15 3c-2.6 0-4.3 1.6-4.3 4.4v2.1H8V13h2.7v8"/></symbol></defs></svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://www.regalradio.net" aria-label="Regal Radio website">
+      <img src="img/regal-icon.png" alt="" width="36" height="36"><span>Regal Radio</span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a class="hide-s" href="#coming-up">Coming up</a>
+      <a class="hide-s" href="#listen-again">Listen again</a>
+      <a class="hide-s" href="#about">About</a>
+      <a class="btn small" href="https://www.regalradio.net/listen"><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg>Listen live</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A Wright Regal Pic &amp; Mix</h1>
+      <p class="strap">Two hours of feel-good music and good news.</p>
+      <p>with Andrew Wright on Regal Radio, West Lothian</p>
+      <div class="times">
+        <div>Tuesdays <span>8pm to 10pm</span></div>
+        <div>Fridays <span>10am, replay</span></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="https://www.regalradio.net/listen"><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg>Listen live</a>
+        <a class="btn ghost" href="#listen-again"><svg class="ic" aria-hidden="true"><use href="#i-head"/></svg>Listen on demand</a>
+      </div>
+    </div>
+    <div class="art">
+      <img src="img/show-square.jpg" alt="A Wright Regal Pic &amp; Mix with Andrew Wright. Tuesdays 8pm to 10pm, Friday replay 10am." width="900" height="900">
+      <div class="sticker one">New show<br>every<br>Tuesday</div>
+      <div class="sticker two">Good<br>news<br>only</div>
+    </div>
+  </div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+
+<!-- ===== WEEKLY: Coming up ===== -->
+<section id="coming-up">
+  <div class="wrap">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Coming up</h2>
+    <p class="lead">It’s a busy festive fortnight. Here’s when to find us.</p>
+    <div class="grid three">
+      <article class="card">
+        <div class="date"><b>24<small>DEC</small></b><span>Christmas Eve<em>10am</em></span></div>
+        <h3>The Christmas Pic &amp; Mix, again</h3>
+        <p>A replay of our Christmas show: festive favourites, a port cocktail and a very festive Mystery Year.</p>
+      </article>
+      <article class="card">
+        <div class="date"><b>25<small>DEC</small></b><span>Christmas Day<em>8am to 10am</em></span></div>
+        <h3>A Wright Regal Christmas Selection Box</h3>
+        <p>Christmas hits, a game or two and your festive stories, with something for everyone in the box.</p>
+      </article>
+      <article class="card">
+        <div class="date"><b>29<small>DEC</small></b><span>Tuesday<em>8pm to 10pm</em></span></div>
+        <h3>The last show of the year</h3>
+        <p>The Christmas songs that didn’t get a turn, and a few to see in the New Year.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WEEKLY: From our socials ===== -->
+<section id="socials" class="band-pale">
+  <div class="wrap">
+    <div class="head-row">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>From our socials</h2>
+      <a class="btn small" href="https://www.instagram.com/wrightregal"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>Follow on Instagram</a>
+    </div>
+    <div class="grid three swipe">
+      <article class="card post">
+        <img src="img/post-1.jpg" alt="Christmas! The Christmas Pic &amp; Mix social post, with a decorated Christmas tree." width="640" height="800" loading="lazy">
+        <div class="body">
+          <h3>The Christmas Pic &amp; Mix</h3>
+          <p>A festive number one, a tap-dancing record and a royal wedding. Can you name the year?</p>
+          <a class="btn small ghost" href="https://www.instagram.com/reel/DhP2uMbB6m-/">See the post</a>
+        </div>
+      </article>
+      <article class="card post">
+        <img src="img/post-2.jpg" alt="Good news! social post, with a snow-covered cottage." width="640" height="800" loading="lazy">
+        <div class="body">
+          <h3>Home for the holidays</h3>
+          <p>Twenty years after The Holiday, a whole new generation is swapping houses for Christmas.</p>
+          <a class="btn small ghost" href="https://www.instagram.com/reel/DhKtHeyoSX6/">See the post</a>
+        </div>
+      </article>
+      <article class="card post">
+        <img src="img/post-3.jpg" alt="Cocktail of the Week social post, with a glass of port." width="640" height="800" loading="lazy">
+        <div class="body">
+          <h3>The Porto Flip</h3>
+          <p>Tawny port, a splash of brandy and a little nutmeg, shaken until frothy.</p>
+          <a class="btn small ghost" href="https://www.instagram.com/reel/DhIIfWIx2rg/">See the post</a>
+        </div>
+      </article>
+    </div>
+    <p class="swipe-hint">Swipe for more posts <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+    <p class="credit">Photos: Chris Olszewski (CC BY-SA 4.0); Steve Daniels, geograph.org.uk (CC BY-SA 2.0); Topi Pigula (CC BY-SA 4.0). Cropped, with text added.</p>
+  </div>
+</section>
+
+<!-- ===== WEEKLY: Listen again ===== -->
+<section id="listen-again" class="dark">
+  <div class="wrap">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-head"/></svg>Listen again</h2>
+    <p class="lead">Missed it? The latest show is on Mixcloud to play whenever suits.</p>
+    <iframe class="mix" title="Play the latest A Wright Regal Pic &amp; Mix on Mixcloud" loading="lazy" allow="autoplay; encrypted-media" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;light=0&amp;feed=%2Fregalradio%2Fa-wright-regal-picnmix-with-andrew-wright-15th-december-2026%2F"></iframe>
+    <div class="grid listen-grid">
+      <div class="player">
+        <img src="img/show-square.jpg" alt="" width="96" height="96" loading="lazy">
+        <div>
+          <h3>A Wright Regal Pic &amp; Mix</h3>
+          <p>Tuesday 15 December 2026</p>
+          <a class="btn orange small" href="https://www.mixcloud.com/regalradio/a-wright-regal-picnmix-with-andrew-wright-15th-december-2026/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play on Mixcloud</a>
+        </div>
+      </div>
+      <div class="earlier">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Earlier shows</h3>
+        <ul class="chips">
+          <li><a href="https://www.mixcloud.com/regalradio/a-wright-regal-picnmix-with-andrew-wright-8th-december-2026/">8 December</a></li>
+          <li><a href="https://www.mixcloud.com/regalradio/a-wright-regal-picnmix-with-andrew-wright-1st-december-2026/">1 December</a></li>
+          <li><a href="https://www.mixcloud.com/regalradio/a-wright-regal-picnmix-with-andrew-wright-24th-november-2026/">24 November</a></li>
+          <li><a href="https://www.mixcloud.com/regalradio/a-wright-regal-picnmix-with-andrew-wright-17th-november-2026/">17 November</a></li>
+        </ul>
+        <a class="more" href="https://www.mixcloud.com/regalradio">All Regal Radio shows on Mixcloud</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg>About the show</h2>
+    <p class="lead">A Wright Regal Pic &amp; Mix is a light-hearted, slightly corny magazine show: feel-good pop from the 70s, 80s and 90s, a couple of brand-new tracks, and a look at what’s happening around West Lothian.</p>
+    <h3 style="font-size:1.4rem;margin-top:1.6em">What’s in the mix</h3>
+    <div class="grid three">
+      <article class="card feature"><div class="num"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg></div><h3>Good news stories</h3><p>Two cheerful stories you might have missed.</p></article>
+      <article class="card feature"><div class="num"><svg class="ic" aria-hidden="true"><use href="#i-q"/></svg></div><h3>Musical Mysteries</h3><p>3 of a Kind, the Song Without Words and the Mystery Year.</p></article>
+      <article class="card feature"><div class="num"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></div><h3>Turn Back Time</h3><p>A trip back to the music and memories of another year.</p></article>
+      <article class="card feature"><div class="num"><svg class="ic" aria-hidden="true"><use href="#i-glass"/></svg></div><h3>Cocktail of the Week</h3><p>Something to shake, stir or simply imagine.</p></article>
+      <article class="card feature"><div class="num"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></div><h3>What’s On</h3><p>Community events around West Lothian in the week ahead.</p></article>
+      <article class="card feature"><div class="num"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></div><h3>New music</h3><p>Two new tracks alongside the old favourites.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="presenter" style="padding-top:0">
+  <div class="wrap">
+    <div class="presenter">
+      <img src="img/andrew.jpg" alt="Andrew Wright" width="640" height="640" loading="lazy">
+      <div>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Andrew Wright</h2>
+        <p>Andrew joined Regal Radio in 2024. His musical home is feel-good 70s and 80s pop, Motown, disco and soul, with ELO, ABBA, Blondie and Elton John near the top of the pile. In his words, anything he can sing along to in the car.</p>
+        <p>The first record he bought was a New Seekers LP. His first CD was Queen, which he bought before he even owned a CD player.</p>
+        <blockquote>“Sharing music that makes people smile, and being part of a station that’s all about our own community.”</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Join us on Tuesday at 8pm</h2>
+    <p>Two hours of feel-good music and good news, with a replay on Fridays at 10am. Or ask your smart speaker to play Regal Radio.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://www.regalradio.net/listen"><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg>Listen live</a>
+      <a class="btn ghost" href="https://www.facebook.com/wrightregal"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+      <a class="btn ghost" href="https://www.instagram.com/wrightregal"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>Instagram</a>
+    </div>
+    <small>100 points and a pat on the back</small>
+  </div>
+</section>
+
+</main>
+
+<div class="stripe" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <a class="btn small" href="https://www.regalradio.net">Visit Regal Radio</a>
+    <ul class="links">
+      <li><a href="https://www.regalradio.net/index">Schedule</a></li>
+      <li><a href="https://www.regalradio.net/shows">All shows</a></li>
+      <li><a href="https://www.regalradio.net/about">About us</a></li>
+      <li><a href="https://www.regalradio.net/support">Support us</a></li>
+      <li><a href="https://www.regalradio.net/contact">Contact</a></li>
+      <li><a href="https://www.regalradio.net/privacy">Privacy notice</a></li>
+    </ul>
+    <p class="small">Regal Radio SCIO is a registered Scottish Charitable Incorporated Organisation (SC046057).</p>
+  </div>
+</footer>
+
+</body>
+</html>
