@@ -20,7 +20,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 scripts/update_listen_again.py
       - name: Save the change and rebuild the site
         env:
@@ -35,5 +35,5 @@ jobs:
           git commit -m "Listen again: move to the latest show on Mixcloud" -- index.html
           git pull --rebase
           git push
-          # A push made by a workflow doesn't rebuild the site by itself
+          # Ask for a rebuild explicitly, in case the push above doesn't start one
           gh api -X POST "repos/${{ github.repository }}/pages/builds"
