@@ -1,8 +1,9 @@
 """Keep the "Listen again" section of index.html on the latest Pic & Mix.
 
 Reads Mixcloud's public list of Regal Radio uploads (newest first, no login),
-picks the shows whose title starts with ours, and rewrites the two parts of
-index.html between the AUTO comments. If Mixcloud can't be read, or nothing
+picks the shows whose title starts with ours, and rewrites the parts of
+index.html between the AUTO comments. The Christmas Selection Box gets its own
+button once it has been uploaded; the button then stays until it is taken out. If Mixcloud can't be read, or nothing
 matches, the page is left exactly as it is.
 """
 import datetime
@@ -47,6 +48,16 @@ def pick(items):
             continue
         found.setdefault(show_date(item), item["key"])
     return sorted(found.items(), reverse=True)
+
+
+def pick_special(items):
+    """The newest upload of the Selection Box, or None if it isn't there yet."""
+    for item in items:
+        title = normalise(item["name"])
+        if title.startswith("a wright regal") and "selection box" in title:
+            if re.fullmatch(r"/regalradio/[^/\s\"<>]+/", item["key"]):
+                return item["key"]
+    return None
 
 
 def fetch():
@@ -94,9 +105,23 @@ def render(page, shows):
         f'          <li><a href="{link(k)}">{day(d)}</a></li>\n' for d, k in shows[1:EARLIER + 1]))
 
 
+def render_special(page, key):
+    return replace_block(page, "special", (
+        '    <div class="special">\n'
+        '      <svg class="gift" aria-hidden="true"><use href="#i-gift"/></svg>\n'
+        '      <div>\n'
+        '        <h3>A Wright Regal Christmas Selection Box</h3>\n'
+        '        <p>Our Christmas morning special: Christmas hits, a game or two and your festive stories.</p>\n'
+        '      </div>\n'
+        f'      <a class="btn" href="{link(key)}"><svg class="ic" aria-hidden="true">'
+        '<use href="#i-play"/></svg>Open the Selection Box</a>\n'
+        '    </div>\n'))
+
+
 def main():
     try:
-        shows = pick(fetch())
+        items = fetch()
+        shows, special = pick(items), pick_special(items)
     except (OSError, ValueError, KeyError) as error:
         print(f"::warning::Mixcloud could not be read, page left alone: {error}")
         return
@@ -107,6 +132,9 @@ def main():
     with open("index.html", encoding="utf-8") as f:
         before = f.read()
     after = render(before, shows)
+    if special:
+        print("Selection Box on Mixcloud:", special)
+        after = render_special(after, special)
     if after != before:
         with open("index.html", "w", encoding="utf-8") as f:
             f.write(after)
